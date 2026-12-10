@@ -10,23 +10,23 @@ int gerar_arquivo(ResultadoSimulacao *res){
         return 1;
     }
 
-    fprintf(fp, "Total de ciclos: %d\n", ResultadoSimulacao.total_ciclos);
+    fprintf(fp, "Total de ciclos: %d\n", (*res).total_ciclos);
     for(int i = 0; i < 256; i++){
-        switch(ResultadoSimulacao.hazards[i].tipo){
+        switch((*res).hazards[i].tipo){
             case 0:
                 fprintf(fp, "Tipo de hazard: Data Hazard\n");
-                fprintf(fp, "Instrucao produtora: %d\n", ResultadoSimulacao.hazards[i].produtor);
-                fprintf(fp, "Instrucao dependente: %d\n", ResultadoSimulacao.hazards[i].dependente);
+                fprintf(fp, "Instrucao produtora: %d\n", (*res).hazards[i].produtor);
+                fprintf(fp, "Instrucao dependente: %d\n", (*res).hazards[i].dependente);
                 break;
             case 1:
                 fprintf(fp, "Tipo de hazard: Data Hazard\n");
-                fprintf(fp, "Instrucao produtora: %d\n", ResultadoSimulacao.hazards[i].produtor);
-                fprintf(fp, "Instrucao dependente: %d\n", ResultadoSimulacao.hazards[i].dependente);
+                fprintf(fp, "Instrucao produtora: %d\n", (*res).hazards[i].produtor);
+                fprintf(fp, "Instrucao dependente: %d\n", (*res).hazards[i].dependente);
                 break;
             case 2:
                 fprintf(fp, "Tipo de hazard: Data Hazard\n");
-                fprintf(fp, "Instrucao produtora: %d\n", ResultadoSimulacao.hazards[i].produtor);
-                fprintf(fp, "Instrucao dependente: %d\n", ResultadoSimulacao.hazards[i].dependente);
+                fprintf(fp, "Instrucao produtora: %d\n", (*res).hazards[i].produtor);
+                fprintf(fp, "Instrucao dependente: %d\n", (*res).hazards[i].dependente);
                 break;    
         }
     }
