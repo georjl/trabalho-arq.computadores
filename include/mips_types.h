@@ -28,11 +28,11 @@ typedef struct {
 } Rotulo;
 
 typedef struct {
-    int indice;                        // posiçao sequencial no vetor (0, 1, 2...) 
-    char identificador_exibicao[MIPS_MAX_ID_INST];// "I1", "I2"... ou rótulo
+    int indice;                        // posiçao sequencial no vetor (1, 2...) 
+    char identificador_exibicao[MIPS_MAX_ID_INST];// "I1", "I2"... ou rótulo3
     int linha_arquivo;                 // numero da linha original no .asm 
     char texto_original[MIPS_MAX_TEXTO];
-    FormatoInstrucao formato;          // guarda o formato e a operaçao convertidos para os respectivos enums.
+    FormatoInstrucao formato;          // guarda o formato e a operaçao convertidos para os respectivos enums
     TipoOpcode opcode;
     int rs;                            // origem 1 (0..31) ou -1 se nao for aplicável 
     int rt;                            // origem 2 / LW destino / SW dado (0..31) ou -1 
