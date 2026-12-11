@@ -86,26 +86,7 @@ void escrever_relatorio(FILE *saida, ResultadoSimulacao *res){
     for (int i = 0; i < (*res).total_ciclos; i++){
         fprintf(saida, "| %4d |", i + 1);
         for (int j = 0; j < 5; j++){
-            imprime_celula(saida, (*res).ciclos[i].estagio[j]);
-            /*if((*res).ciclos[i].estagio[j].tipo == cel_vazio){
-                fprintf(saida, " |");
-            } else if((*res).ciclos[i].estagio[j].tipo == cel_normal){
-                fprintf(saida, " I%d |", (*res).ciclos[i].estagio[j].instr);
-            } else if((*res).ciclos[i].estagio[j].tipo == cel_espera){
-                fprintf(saida, " I%d (espera) |", (*res).ciclos[i].estagio[j].instr);
-            } else if((*res).ciclos[i].estagio[j].tipo == cel_bolha){
-                fprintf(saida, " Bolha |");
-            } else if((*res).ciclos[i].estagio[j].tipo == cel_descarte){
-                fprintf(saida, " I%d (descarte) |", (*res).ciclos[i].estagio[j].instr);
-            } else if((*res).ciclos[i].estagio[j].tipo == cel_leitura){
-                fprintf(saida, " I%d: lendo registradores ", (*res).ciclos[i].estagio[j].instr);
-                for(int k = 0; k < 32; k++){
-                    if((*res).ciclos[i].regs_lidos[k] == 1){
-                        fprintf(saida, "$%d ", k);
-                    }
-                }
-                fprintf(saida, "|");
-            }*/         
+            imprime_celula(saida, (*res).ciclos[i].estagio[j]);       
         }
         fprintf(saida, "\n");
     }
