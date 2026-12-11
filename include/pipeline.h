@@ -1,7 +1,7 @@
 #ifndef PIPELINE_H
 #define PIPELINE_H
 
-#include "mipes_types.h"
+#include "mips_types.h"
 
 typedef enum {
     cel_vazio ,  //vazio                                          
@@ -69,7 +69,7 @@ CPI = total_ciclos / concluidas*/
 } ResultadoSimulacao;
 
 
-int simularpipeline(/*fazerdps*/);
+int simularpipeline(const ProgramaMIPS *prog, ResultadoSimulacao *res);
 
 
 
