@@ -1,6 +1,7 @@
 #ifndef REPORT_H
 #define REPORT_H
 
+#include <stdio.h>
 #include "pipeline.h"
 
 void imprime_celula(FILE *saida, Celula c);
