@@ -31,11 +31,11 @@ void imprime_celula(FILE *saida, Celula c){
 // Essa função recebe os valores dos resultados da simulação, e estrutura a formatação que aparecerá no terminal ou no arquivo salvo
 void escrever_relatorio(FILE *saida, const char *arquivo_asm, ResultadoSimulacao *res){
 
-    fprintf(saida, "Nome do arquivo .asm analisado: %s\n", arquivo_asm);
+    fprintf(saida, "Caminho do arquivo analisado: %s\n", arquivo_asm);
 
     // Tabela estruturada mostrando como o pipeline aconteceu
-    fprintf(saida, "\nTabela do pipeline:\n");
-    fprintf(saida, "| %5s | %-*s | %-*s | %-*s | %-*s |\n", "Ciclo", LARGURA_CELULA, "IF", LARGURA_CELULA, "ID", LARGURA_CELULA, "EX", LARGURA_CELULA, "MEM", LARGURA_CELULA, "WB");
+    fprintf(saida, "\nTABELA DO PIPELINE\n\n");
+    fprintf(saida, "| %5s | %-*s | %-*s | %-*s | %-*s | %-*s |\n", "Ciclo", LARGURA_CELULA, "IF", LARGURA_CELULA, "ID", LARGURA_CELULA, "EX", LARGURA_CELULA, "MEM", LARGURA_CELULA, "WB");
     fprintf(saida, "+-------+");
 
     // Formatando tabela
@@ -88,9 +88,9 @@ void escrever_relatorio(FILE *saida, const char *arquivo_asm, ResultadoSimulacao
         
     }
 
-    fprintf(saida, "Total de ciclos: %d\n", res->total_ciclos);
-
     // Detalhamento de cada hazard
+    if(res->num_hazards > 0) fprintf(saida, "\nDETALHAMENTO DOS HAZARDS\n");
+    
     for(int i = 0; i < res->num_hazards ; i++){
         fprintf(saida, "\nHazard %d:\n", i + 1);
         switch(res->hazards[i].tipo){
@@ -132,7 +132,9 @@ void escrever_relatorio(FILE *saida, const char *arquivo_asm, ResultadoSimulacao
 
     }
 
-    fprintf(saida, "\nTotal de instrucoes concluidas: %d\n", res->concluidas);
+    fprintf(saida, "\nDADOS GERAIS\n");
+    fprintf(saida, "\nTotal de ciclos: %d\n", res->total_ciclos);
+    fprintf(saida, "Total de instrucoes concluidas: %d\n", res->concluidas);
     fprintf(saida, "Total de instrucoes descartadas: %d\n", res->descartadas);
     fprintf(saida, "Total de ciclos de espera: %d\n", res->ciclos_espera_raw + res->ciclos_espera_load_use);
     fprintf(saida, "Total de bolhas: %d\n", res->bolhas);
