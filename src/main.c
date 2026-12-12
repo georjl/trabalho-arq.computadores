@@ -22,11 +22,17 @@ int main(int argc, char *argv[]){
     ProgramaMIPS prog;
     ResultadoSimulacao res;
     if(carregar_programa_mips(argv[1], &prog) == -1){
-        fprintf(stderr, "Caminho <%s> não encontrado!\n", argv[1]); 
+        fprintf(stderr, "Não foi possível iniciar o programa!\n");
+        return 1; 
     }
-    simularpipeline(&prog, &res);
+    if(simularpipeline(&prog, &res) == -1){
+        fprintf(stderr, "Não foi possível simular o pipeline!\n");
+        return 1; 
+    }
     mostrar_relatorio(argv[1], &res);
-    gerar_arquivo(argv[1], &res);
+    if(gerar_arquivo(argv[1], &res) == -1){
+        fprintf(stderr, "Nao foi possivel gerar o arquivo do relatorio.\n");
+    }  
 
     return 0;
 

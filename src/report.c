@@ -90,7 +90,7 @@ void escrever_relatorio(FILE *saida, const char *arquivo_asm, ResultadoSimulacao
 
     // Detalhamento de cada hazard
     if(res->num_hazards > 0) fprintf(saida, "\nDETALHAMENTO DOS HAZARDS\n");
-    
+
     for(int i = 0; i < res->num_hazards ; i++){
         fprintf(saida, "\nHazard %d:\n", i + 1);
         switch(res->hazards[i].tipo){
@@ -161,8 +161,7 @@ int gerar_arquivo(const char *arquivo_asm, ResultadoSimulacao *res){
     fp = fopen("relatorio_simulacao.txt", "w");
     // Controle de erro
     if (fp == NULL){
-        fprintf(stderr, "Nao foi possivel gerar o arquivo do relatorio.\n");
-        return 1;
+        return -1;
     }
 
     escrever_relatorio(fp, arquivo_asm, res);
