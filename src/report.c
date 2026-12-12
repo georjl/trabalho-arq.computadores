@@ -29,7 +29,9 @@ void imprime_celula(FILE *saida, Celula c){
 }
 
 // Essa função recebe os valores dos resultados da simulação, e estrutura a formatação que aparecerá no terminal ou no arquivo salvo
-void escrever_relatorio(FILE *saida, ResultadoSimulacao *res){
+void escrever_relatorio(FILE *saida, const char *arquivo_asm, ResultadoSimulacao *res){
+
+    fprintf(saida, "Nome do arquivo .asm analisado: %s\n", arquivo_asm);
 
     // Tabela estruturada mostrando como o pipeline aconteceu
     fprintf(saida, "\nTabela do pipeline:\n");
@@ -149,10 +151,10 @@ void escrever_relatorio(FILE *saida, ResultadoSimulacao *res){
 }
 
 // Função que printa o relatório no terminal
-void mostrar_relatorio(ResultadoSimulacao *res) { escrever_relatorio(stdout, res); }
+void mostrar_relatorio(const char *arquivo_asm, ResultadoSimulacao *res) { escrever_relatorio(stdout, arquivo_asm, res); }
 
 // Função para salvar o relatório no arquivo "relatorio_simulacao.txt" (sobreescreve se já existir)
-int gerar_arquivo(ResultadoSimulacao *res){
+int gerar_arquivo(const char *arquivo_asm, ResultadoSimulacao *res){
     FILE *fp;
     fp = fopen("relatorio_simulacao.txt", "w");
     // Controle de erro
@@ -161,7 +163,7 @@ int gerar_arquivo(ResultadoSimulacao *res){
         return 1;
     }
 
-    escrever_relatorio(fp, res);
+    escrever_relatorio(fp, arquivo_asm, res);
 
     fclose(fp);
 
