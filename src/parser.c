@@ -4,6 +4,7 @@
 #include <ctype.h>
 
 #include "parser.h"
+#include "mips_types.h"
 
 #define CAPACIDADE_INICIAL_INSTRUCAO 16
 #define CAPACIDADE_INICIAL_ROTULO 8
@@ -45,7 +46,7 @@ static void remover_comentario(char *linha){
     }
 }
 //ignora linhas vazias ou diretivas de montagem (que começam com '.'
-static int linha_deve_ser_ignorada(const char *linha_limpa) {
+static int linha_ignorada(const char *linha_limpa) {
     if(linha_limpa == NULL || linha_limpa[0] == '\0'){
         return 1;
     }
@@ -165,7 +166,7 @@ static void iniciar_instrucao(Instrucao *instrucao, int indice, int linha_num, c
     instrucao->alvo_rotulo[0] = '\0';
     instrucao->alvo_indice = -1;
 }
-//pega deslocamento e registrador de expressoes no formato "offsetq($reg)"
+//pega deslocamento e registrador de expressoes no formato "offsetq($reg)" - offset: deslocamento)
 static int parse_deslocamento_base(const char *expressao, int *saida_imm, char *saida_reg, size_t tam_reg) {
     const char *abre_parentese;
     const char *fecha_parentese;
@@ -186,7 +187,7 @@ static int parse_deslocamento_base(const char *expressao, int *saida_imm, char *
     if(tam_deslocamento == 0 || tam_deslocamento >= sizeof(deslocamento_buf)){
         return -1;
     }
-    memcpy(deslocamento_buf, expressao, tam_deslocamento); //copia n bytes da memória orig para dest
+    memcpy(deslocamento_buf, expressao, tam_deslocamento); //copia n bytes da memória orig pra dest
     deslocamento_buf[tam_deslocamento] = '\0';
     remover_espacos(deslocamento_buf);
     valor_imm = strtol(deslocamento_buf, &endptr, 10); //strtol converte texto em num inteiro long na base 10
@@ -353,37 +354,37 @@ int registrar_para_indice(const char *token_registrador) {
         return -1;
     }
     if(strcmp(limpo, "$zero") == 0) return 0;
-    if(strcmp(limpo, "$at")   == 0) return 1;
-    if(strcmp(limpo, "$v0")   == 0) return 2;
-    if(strcmp(limpo, "$v1")   == 0) return 3;
-    if(strcmp(limpo, "$a0")   == 0) return 4;
-    if(strcmp(limpo, "$a1")   == 0) return 5;
-    if(strcmp(limpo, "$a2")   == 0) return 6;
-    if(strcmp(limpo, "$a3")   == 0) return 7;
-    if(strcmp(limpo, "$t0")   == 0) return 8;
-    if(strcmp(limpo, "$t1")   == 0) return 9;
-    if(strcmp(limpo, "$t2")   == 0) return 10;
-    if(strcmp(limpo, "$t3")   == 0) return 11;
-    if(strcmp(limpo, "$t4")   == 0) return 12;
-    if(strcmp(limpo, "$t5")   == 0) return 13;
-    if(strcmp(limpo, "$t6")   == 0) return 14;
-    if(strcmp(limpo, "$t7")   == 0) return 15;
-    if(strcmp(limpo, "$s0")   == 0) return 16;
-    if(strcmp(limpo, "$s1")   == 0) return 17;
-    if(strcmp(limpo, "$s2")   == 0) return 18;
-    if(strcmp(limpo, "$s3")   == 0) return 19;
-    if(strcmp(limpo, "$s4")   == 0) return 20;
-    if(strcmp(limpo, "$s5")   == 0) return 21;
-    if(strcmp(limpo, "$s6")   == 0) return 22;
-    if(strcmp(limpo, "$s7")   == 0) return 23;
-    if(strcmp(limpo, "$t8")   == 0) return 24;
-    if(strcmp(limpo, "$t9")   == 0) return 25;
-    if(strcmp(limpo, "$k0")   == 0) return 26;
-    if(strcmp(limpo, "$k1")   == 0) return 27;
-    if(strcmp(limpo, "$gp")   == 0) return 28;
-    if(strcmp(limpo, "$sp")   == 0) return 29;
-    if(strcmp(limpo, "$fp")   == 0) return 30;
-    if(strcmp(limpo, "$ra")   == 0) return 31;
+    if(strcmp(limpo, "$at") == 0) return 1;
+    if(strcmp(limpo, "$v0") == 0) return 2;
+    if(strcmp(limpo, "$v1") == 0) return 3;
+    if(strcmp(limpo, "$a0") == 0) return 4;
+    if(strcmp(limpo, "$a1") == 0) return 5;
+    if(strcmp(limpo, "$a2") == 0) return 6;
+    if(strcmp(limpo, "$a3") == 0) return 7;
+    if(strcmp(limpo, "$t0") == 0) return 8;
+    if(strcmp(limpo, "$t1") == 0) return 9;
+    if(strcmp(limpo, "$t2") == 0) return 10;
+    if(strcmp(limpo, "$t3") == 0) return 11;
+    if(strcmp(limpo, "$t4") == 0) return 12;
+    if(strcmp(limpo, "$t5") == 0) return 13;
+    if(strcmp(limpo, "$t6") == 0) return 14;
+    if(strcmp(limpo, "$t7") == 0) return 15;
+    if(strcmp(limpo, "$s0") == 0) return 16;
+    if(strcmp(limpo, "$s1") == 0) return 17;
+    if(strcmp(limpo, "$s2") == 0) return 18;
+    if(strcmp(limpo, "$s3") == 0) return 19;
+    if(strcmp(limpo, "$s4") == 0) return 20;
+    if(strcmp(limpo, "$s5") == 0) return 21;
+    if(strcmp(limpo, "$s6") == 0) return 22;
+    if(strcmp(limpo, "$s7") == 0) return 23;
+    if(strcmp(limpo, "$t8") == 0) return 24;
+    if(strcmp(limpo, "$t9") == 0) return 25;
+    if(strcmp(limpo, "$k0") == 0) return 26;
+    if(strcmp(limpo, "$k1") == 0) return 27;
+    if(strcmp(limpo, "$gp") == 0) return 28;
+    if(strcmp(limpo, "$sp") == 0) return 29;
+    if(strcmp(limpo, "$fp") == 0) return 30;
+    if(strcmp(limpo, "$ra") == 0) return 31;
     num = strtol(limpo + 1, &endptr, 10);
     if(endptr != (limpo + 1) && *endptr == '\0' && num >= 0 && num < MIPS_NUM_REGISTRADORES){
         return (int)num;
@@ -416,7 +417,7 @@ int carregar_programa_mips(const char *caminho_arquivo, ProgramaMIPS *prog) {
         snprintf(trabalho, sizeof(trabalho), "%s", buffer);
         remover_comentario(trabalho);
         p = remover_espacos(trabalho);
-        if(linha_deve_ser_ignorada(p)){
+        if(linha_ignorada(p)){
             continue;
         }
         //trata rotulo isolado ("ALVO:") ou rotulo antes de instruçao ("I1: ADD etc") 
