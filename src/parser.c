@@ -442,7 +442,7 @@ int carregar_programa_mips(const char *caminho_arquivo, ProgramaMIPS *prog) {
                 return -1;
             }
             p = remover_espacos(dois_pontos + 1);
-            if(*p == '\0'){
+            if(*p == '\0' || *p == '.'){ // rotulo isolado ou rotulo seguido de diretiva (ex: "valor: .word 5")
                 continue;
             }
         }
