@@ -125,9 +125,10 @@ void escrever_relatorio(FILE *saida, const char *arquivo_asm, ResultadoSimulacao
                 if (j == (res->hazards[i].num_descartadas) - 1){
                     fprintf(saida, "\n");
                 } else {
-                    fprintf(saida, " ");
+                    fprintf(saida, ", ");
                 }
-            } 
+            }
+            fprintf(saida, "Instrucao alvo: I%d\n", res->hazards[i].alvo + 1); 
         }
 
     }
