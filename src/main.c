@@ -30,8 +30,8 @@ int main(int argc, char *argv[]){
         programa_free(&prog);
         return 1; 
     }
-    mostrar_relatorio(argv[1], &res);
-    if(gerar_arquivo(argv[1], &res) == -1){
+    mostrar_relatorio(argv[1],  prog.qtd_instrucoes, &res);
+    if(gerar_arquivo(argv[1], prog.qtd_instrucoes,  &res) == -1){
         fprintf(stderr, "Nao foi possivel gerar o arquivo do relatorio.\n");
     }
     

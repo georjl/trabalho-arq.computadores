@@ -29,10 +29,10 @@ void imprime_celula(FILE *saida, Celula c){
 }
 
 // Essa função recebe os valores dos resultados da simulação, e estrutura a formatação que aparecerá no terminal ou no arquivo salvo
-void escrever_relatorio(FILE *saida, const char *arquivo_asm, ResultadoSimulacao *res){
+void escrever_relatorio(FILE *saida, const char *arquivo_asm, int qtd_instrucoes, ResultadoSimulacao *res){
 
     fprintf(saida, "Caminho do arquivo analisado: %s\n", arquivo_asm);
-
+      fprintf(saida, "Quantidade de instrucoes identificadas: %d\n", qtd_instrucoes);
     // Tabela estruturada mostrando como o pipeline aconteceu
     fprintf(saida, "\nTABELA DO PIPELINE\n\n");
     fprintf(saida, "| %5s | %-*s | %-*s | %-*s | %-*s | %-*s |\n", "Ciclo", LARGURA_CELULA, "IF", LARGURA_CELULA, "ID", LARGURA_CELULA, "EX", LARGURA_CELULA, "MEM", LARGURA_CELULA, "WB");
@@ -154,10 +154,10 @@ void escrever_relatorio(FILE *saida, const char *arquivo_asm, ResultadoSimulacao
 }
 
 // Função que printa o relatório no terminal
-void mostrar_relatorio(const char *arquivo_asm, ResultadoSimulacao *res) { escrever_relatorio(stdout, arquivo_asm, res); }
+void mostrar_relatorio(const char *arquivo_asm, int qtd_instrucoes, ResultadoSimulacao *res) { escrever_relatorio(stdout, arquivo_asm, qtd_instrucoes, res); }
 
 // Função para salvar o relatório no arquivo "relatorio_simulacao.txt" (sobreescreve se já existir)
-int gerar_arquivo(const char *arquivo_asm, ResultadoSimulacao *res){
+int gerar_arquivo(const char *arquivo_asm, int qtd_instrucoes, ResultadoSimulacao *res){
     FILE *fp;
     fp = fopen("relatorio_simulacao.txt", "w");
     // Controle de erro
@@ -165,7 +165,7 @@ int gerar_arquivo(const char *arquivo_asm, ResultadoSimulacao *res){
         return -1;
     }
 
-    escrever_relatorio(fp, arquivo_asm, res);
+    escrever_relatorio(fp, arquivo_asm, qtd_instrucoes, res);
 
     fclose(fp);
 
