@@ -13,7 +13,7 @@ int main(int argc, char *argv[]){
 
     FILE *caminho_arquivo = fopen(argv[1], "r");
     if (caminho_arquivo == NULL){
-        fprintf(stderr, "Caminho <%s> não encontrado!\n", argv[1]);
+        fprintf(stderr, "Caminho <%s> nao encontrado!\n", argv[1]);
         return 1;
     }
 
@@ -22,11 +22,11 @@ int main(int argc, char *argv[]){
     ProgramaMIPS prog;
     ResultadoSimulacao res;
     if(carregar_programa_mips(argv[1], &prog) == -1){
-        fprintf(stderr, "Não foi possível iniciar o programa!\n");
+        fprintf(stderr, "Nao foi possivel iniciar o programa!\n");
         return 1; 
     }
     if(simularpipeline(&prog, &res) == -1){
-        fprintf(stderr, "Não foi possível simular o pipeline!\n");
+        fprintf(stderr, "Nao foi possivel simular o pipeline!\n");
         programa_free(&prog);
         return 1; 
     }

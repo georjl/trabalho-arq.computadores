@@ -45,7 +45,7 @@ static void remover_comentario(char *linha){
         *hash = '\0';
     }
 }
-//ignora linhas vazias ou diretivas de montagem (que começam com '.'
+//ignora linhas vazias ou diretivas de montagem (as que começam com '.'
 static int linha_ignorada(const char *linha_limpa) {
     if(linha_limpa == NULL || linha_limpa[0] == '\0'){
         return 1;
